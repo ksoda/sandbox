@@ -10,3 +10,7 @@ Install the Nix package manager and enable flakes. Then you can enter the develo
 nix develop   # drop into a shell with `hello` available
 nix run       # run the `hello` package
 ```
+
+## VS Code Dev Containers
+
+If you use [VS Code Dev Containers](https://containers.dev), open this repository in a container. The provided configuration installs Nix automatically so you can run `nix develop` inside the container.
