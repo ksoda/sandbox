@@ -54,6 +54,9 @@ This environment includes Scala CLI for modern Scala development:
 # Check version
 scala-cli version
 
+# Run the ZIO Hello World example
+nix develop -c scala-cli run hello-zio
+
 # Create and run a simple Scala program
 echo 'println("Hello from Scala!")' > hello.scala
 scala-cli run hello.scala
@@ -63,6 +66,19 @@ scala-cli repl
 
 # Compile to executable
 scala-cli package hello.scala -o hello
+```
+
+### ZIO Example
+
+The repository includes a ZIO Hello World application at `hello-zio/`:
+
+- **Location**: `hello-zio/src/Main.scala`
+- **ZIO Version**: 2.0.21
+- **Features**: Demonstrates ZIO effect system with `ZIOAppDefault` and `Console.printLine`
+
+```bash
+# Run the ZIO example
+nix develop -c scala-cli run hello-zio
 ```
 
 ## Nix Flake Details
