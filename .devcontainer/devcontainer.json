@@ -7,5 +7,12 @@
     },
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   },
-  "postCreateCommand": "mkdir -p ~/.config/nix && echo 'experimental-features = nix-command flakes' > ~/.config/nix/nix.conf && nix develop -c true"
+  "postCreateCommand": "mkdir -p ~/.config/nix && echo 'experimental-features = nix-command flakes' > ~/.config/nix/nix.conf && nix develop -c true",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "scalameta.metals"
+      ]
+    }
+  }
 }
