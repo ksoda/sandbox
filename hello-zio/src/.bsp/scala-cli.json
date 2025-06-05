@@ -1,0 +1,16 @@
+{
+  "name": "scala-cli",
+  "argv": [
+    "/nix/store/mhwnrb3g24zs07gx8zb9bwrmax7hsknp-scala-cli-1.0.5/bin/scala-cli",
+    "bsp",
+    "--json-options",
+    "/home/vega/ghq/github.com/ksoda/sandbox/hello-zio/src/.scala-build/ide-options-v2.json",
+    "/home/vega/ghq/github.com/ksoda/sandbox/hello-zio/src/Main.scala"
+  ],
+  "version": "1.0.5",
+  "bspVersion": "2.1.0-M6",
+  "languages": [
+    "scala",
+    "java"
+  ]
+}
