@@ -10,7 +10,10 @@
     in {
       packages.${system}.default = pkgs.hello;
       devShells.${system}.default = pkgs.mkShell {
-        buildInputs = [ pkgs.hello ];
+        buildInputs = [ 
+          pkgs.hello 
+          pkgs.scala-cli
+        ];
       };
     };
 }

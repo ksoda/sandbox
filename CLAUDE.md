@@ -21,6 +21,10 @@ nix run
 
 # Build the default package
 nix build
+
+# Use Scala CLI within the development environment
+nix develop -c scala-cli version
+nix develop -c scala-cli run .
 ```
 
 ## Architecture
@@ -34,7 +38,32 @@ The repository follows a minimal Nix flake structure:
 
 The flake exports:
 - `packages.default`: The hello package
-- `devShells.default`: Development shell with hello available
+- `devShells.default`: Development shell with hello and scala-cli available
+
+## Scala Development
+
+This environment includes Scala CLI for modern Scala development:
+
+- **Scala CLI Version**: 1.0.5 (installed via Nix)
+- **Default Scala Version**: 3.3.1
+- **VS Code Integration**: Metals extension configured in devcontainer
+
+### Scala CLI Usage
+
+```bash
+# Check version
+scala-cli version
+
+# Create and run a simple Scala program
+echo 'println("Hello from Scala!")' > hello.scala
+scala-cli run hello.scala
+
+# Interactive REPL
+scala-cli repl
+
+# Compile to executable
+scala-cli package hello.scala -o hello
+```
 
 ## Nix Flake Details
 
