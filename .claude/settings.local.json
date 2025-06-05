@@ -1,3 +1,9 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(nix develop -c scala-cli version)",
+      "Bash(git add:*)"
+    ]
+  },
   "enableAllProjectMcpServers": false
 }
