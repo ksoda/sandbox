@@ -8,29 +8,33 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
     in {
-      packages.${system}.default = pkgs.hello;
-      packages.${system}.scala-cli = pkgs.scala-cli;
-      packages.${system}.flix = pkgs.flix;
-
-      devShells.${system}.default = pkgs.mkShell {
-        buildInputs = [ 
-          pkgs.hello
-        ];
+      packages.${system} = {
+        default = pkgs.hello;
+        scala-cli = pkgs.scala-cli;
+        flix = pkgs.flix;
       };
 
-      devShells.${system}.scala = pkgs.mkShell {
-        buildInputs = [
-          pkgs.hello
-          pkgs.scala-cli
-        ];
-      };
+      devShells.${system} = {
+        default = pkgs.mkShell {
+          buildInputs = [
+            pkgs.hello
+          ];
+        };
 
-      devShells.${system}.flix = pkgs.mkShell {
-        buildInputs = [
-          pkgs.hello
-          pkgs.flix
-          pkgs.jdk17
-        ];
+        scala = pkgs.mkShell {
+          buildInputs = [
+            pkgs.hello
+            pkgs.scala-cli
+          ];
+        };
+
+        flix = pkgs.mkShell {
+          buildInputs = [
+            pkgs.hello
+            pkgs.flix
+            pkgs.jdk17
+          ];
+        };
       };
     };
 }
