@@ -9,10 +9,27 @@
       pkgs = import nixpkgs { inherit system; };
     in {
       packages.${system}.default = pkgs.hello;
+      packages.${system}.scala-cli = pkgs.scala-cli;
+      packages.${system}.flix = pkgs.flix;
+
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = [ 
-          pkgs.hello 
+          pkgs.hello
+        ];
+      };
+
+      devShells.${system}.scala = pkgs.mkShell {
+        buildInputs = [
+          pkgs.hello
           pkgs.scala-cli
+        ];
+      };
+
+      devShells.${system}.flix = pkgs.mkShell {
+        buildInputs = [
+          pkgs.hello
+          pkgs.flix
+          pkgs.jdk17
         ];
       };
     };
